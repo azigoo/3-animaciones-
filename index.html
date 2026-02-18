@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <title>Space Invader 3D</title>
+</head>
+<body>
+    <a-scene>
+
+    <a-sky color="black"></a-sky>
+
+    <a-plane rotation="-90 0 0" width="35" height="35" color="green" position="0 0 -10">
+    </a-plane>
+
+    <a-camera position="0 2 5" rotation="0 0 0">
+        <a-cursor color = "white"fuse="true" fuse-timeout="1000"></a-cursor>
+    </a-camera>
+
+    <a-entity gltf-model="models/bee.glb" position="-10 3 -10"scale="1 1 1" rotation = "0 225 0" 
+        animation="
+                property: position;
+                from: -10 3 -10;
+                to: -10 9 -10;
+                dur: 3000;
+                loop: true;
+                dir: alternate;
+                startEvents:click;
+
+                "
+    >
+    </a-entity>
+
+    <a-entity gltf-model="models/freddy.glb" position="0 3 -10" scale="1 1 1" 
+        animation="
+                    property: rotation;
+                    from: 0 0 -45;
+                    to: 0 0 45;
+                    dur: 500;
+                    loop: true;
+                    dir: alternate;
+                    startEvents:click;
+                    ">
+    </a-entity>
+
+    <a-entity gltf-model="models/noob.glb" position="10 2 -10" scale="1 1 1" rotation = "0 45 0"
+        animation="
+                    property: scale;
+                    from: 1 1 1;
+                    to: 2 2 2;
+                    dur: 500;
+                    dir: alternate;
+                    loop: true;
+                    startEvents: click;">
+    </a-entity>
+
+</a-scene>
+
+</body>
+</html>
+
+
